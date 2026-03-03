@@ -1,11 +1,9 @@
 package main
 
 import (
-	"fmt"
 	"log"
-	"time"
 
-	"crud-grpc-gorm/internal/broker"
+	"crud-grpc-gorm/internal/di"
 
 	"github.com/joho/godotenv"
 )
@@ -15,28 +13,12 @@ func main() {
 		log.Println("No .env file found, using system environment variables")
 	}
 
-	ch, err := broker.NewRabbit()
+	workerApp, err := di.InitializeWorker()
 	if err != nil {
-		log.Fatal(err)
+		log.Fatal("Failed to initialize worker:", err)
 	}
 
-	msgs, _ := ch.Consume(
-		"user_created",
-		"",
-		true,
-		false,
-		false,
-		false,
-		nil,
-	)
-
-	log.Println("Worker listening...")
-
-	for msg := range msgs {
-		go func(m string) {
-			fmt.Println("Processing:", m)
-			time.Sleep(2 * time.Second)
-			fmt.Println("Done:", m)
-		}(string(msg.Body))
+	if err := workerApp.Start(); err != nil {
+		log.Fatal("Worker failed:", err)
 	}
 }

@@ -3,6 +3,7 @@ module crud-grpc-gorm
 go 1.25.5
 
 require (
+	github.com/google/wire v0.7.0
 	github.com/joho/godotenv v1.5.1
 	github.com/rabbitmq/amqp091-go v1.10.0
 	google.golang.org/grpc v1.79.1

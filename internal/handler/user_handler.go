@@ -2,7 +2,7 @@ package handler
 
 import (
 	"context"
-	"fmt"
+	"encoding/json"
 
 	"crud-grpc-gorm/internal/model"
 	"crud-grpc-gorm/proto"
@@ -17,6 +17,13 @@ type UserHandler struct {
 	Ch *amqp091.Channel
 }
 
+func NewUserHandler(db *gorm.DB, ch *amqp091.Channel) *UserHandler {
+	return &UserHandler{
+		DB: db,
+		Ch: ch,
+	}
+}
+
 func (h *UserHandler) CreateUser(ctx context.Context, req *proto.CreateUserRequest) (*proto.UserResponse, error) {
 
 	user := model.User{
@@ -28,6 +35,10 @@ func (h *UserHandler) CreateUser(ctx context.Context, req *proto.CreateUserReque
 		return nil, err
 	}
 
+	body, _ := json.Marshal(map[string]interface{}{
+		"user_id": user.ID,
+	})
+
 	// 🔥 goroutine async publish
 	go h.Ch.Publish(
 		"",
@@ -35,8 +46,8 @@ func (h *UserHandler) CreateUser(ctx context.Context, req *proto.CreateUserReque
 		false,
 		false,
 		amqp091.Publishing{
-			ContentType: "text/plain",
-			Body:        []byte(fmt.Sprintf("User %d created", user.ID)),
+			ContentType: "application/json",
+			Body:        body,
 		},
 	)
 
