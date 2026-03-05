@@ -6,7 +6,7 @@ import (
 	"os"
 
 	"crud-grpc-gorm/internal/handler"
-	"crud-grpc-gorm/proto"
+	proto "crud-grpc-gorm/proto/user"
 
 	"google.golang.org/grpc"
 	"google.golang.org/grpc/reflection"

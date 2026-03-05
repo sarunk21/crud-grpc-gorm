@@ -19,6 +19,7 @@ func InitializeServer() (*server.GRPCServer, error) {
 		database.NewPostgres,
 		broker.NewRabbit,
 		handler.NewUserHandler,
+		handler.NewRewardHandler,
 		server.NewGRPCServer,
 	)
 	return &server.GRPCServer{}, nil

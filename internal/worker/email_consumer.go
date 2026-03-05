@@ -20,6 +20,18 @@ func NewEmailWorker(db *gorm.DB, ch *amqp091.Channel) *EmailWorker {
 }
 
 func (w *EmailWorker) StartConsuming() error {
+	_, err := w.ch.QueueDeclare(
+		"send_email_queue", // name
+		true,               // durable
+		false,              // delete when unused
+		false,              // exclusive
+		false,              // no-wait
+		nil,                // arguments
+	)
+	if err != nil {
+		return err
+	}
+
 	msgs, err := w.ch.Consume(
 		"send_email_queue",
 		"",

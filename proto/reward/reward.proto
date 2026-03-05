@@ -1,0 +1,76 @@
+syntax = "proto3";
+
+package reward;
+
+option go_package = "crud-grpc-gorm/proto/reward";
+
+message Reward {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    int32 point_required = 4;
+    int32 stock = 5;
+    bool is_active = 6;
+    string image_url = 7;
+}
+
+message CreateRewardRequest {
+    string name = 1;
+    string description = 2;
+    int32 point_required = 3;
+    int32 stock = 4;
+    bool is_active = 5;
+    string image_url = 6;
+}
+
+message CreateRewardResponse {
+    Reward reward = 1;
+}
+
+message GetRewardRequest {
+    string id = 1;
+}
+
+message GetRewardResponse {
+    Reward reward = 1;
+}
+
+message UpdateRewardRequest {
+    string id = 1;
+    string name = 2;
+    string description = 3;
+    int32 point_required = 4;
+    int32 stock = 5;
+    bool is_active = 6;
+    string image_url = 7;
+}
+
+message UpdateRewardResponse {
+    Reward reward = 1;
+}
+
+message DeleteRewardRequest {
+    string id = 1;
+}
+
+message DeleteRewardResponse {
+    bool success = 1;
+}
+
+message ListRewardsRequest {
+    int32 page = 1;
+    int32 limit = 2;
+}
+
+message ListRewardsResponse {
+    repeated Reward rewards = 1;
+    int32 total = 2;
+}
+
+service RewardService {
+    rpc CreateReward(CreateRewardRequest) returns (CreateRewardResponse);
+    rpc GetReward(GetRewardRequest) returns (GetRewardResponse);
+    rpc UpdateReward(UpdateRewardRequest) returns (UpdateRewardResponse);
+    rpc DeleteReward(DeleteRewardRequest) returns (DeleteRewardResponse);
+    rpc ListRewards(ListRewardsRequest) returns (ListRewardsResponse);
+}

@@ -37,7 +37,7 @@ func (w *UserWorker) StartConsuming() error {
 		return err
 	}
 
-	log.Println("Worker listening for messages...")
+	log.Println("Worker listening for messages on 'user_created'...")
 
 	go func() {
 		for msg := range msgs {

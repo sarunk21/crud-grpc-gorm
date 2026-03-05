@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 
 	"crud-grpc-gorm/internal/model"
-	"crud-grpc-gorm/proto"
+	proto "crud-grpc-gorm/proto/user"
 
 	"github.com/rabbitmq/amqp091-go"
 	"gorm.io/gorm"
@@ -25,7 +25,6 @@ func NewUserHandler(db *gorm.DB, ch *amqp091.Channel) *UserHandler {
 }
 
 func (h *UserHandler) CreateUser(ctx context.Context, req *proto.CreateUserRequest) (*proto.UserResponse, error) {
-
 	user := model.User{
 		Name:  req.Name,
 		Email: req.Email,
@@ -39,7 +38,6 @@ func (h *UserHandler) CreateUser(ctx context.Context, req *proto.CreateUserReque
 		"user_id": user.ID,
 	})
 
-	// 🔥 goroutine async publish
 	go h.Ch.Publish(
 		"",
 		"user_created",
